@@ -1,7 +1,12 @@
 import type { NextConfig } from 'next';
 import createNextIntlPlugin from 'next-intl/plugin';
+import withBundleAnalyzer from '@next/bundle-analyzer';
 
 const withNextIntl = createNextIntlPlugin();
+
+const withBundleAnalysis = withBundleAnalyzer({
+  enabled: process.env.ANALYZE === 'true',
+});
 
 const cspDirectives = [
   `default-src 'self'`,
@@ -48,4 +53,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withNextIntl(nextConfig);
+export default withNextIntl(withBundleAnalysis(nextConfig));

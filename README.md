@@ -93,6 +93,9 @@ See the [Next.js environment variables guide](https://nextjs.org/docs/app/buildi
 | `npm run build` | Create an optimized production build. |
 | `npm start` | Serve the production build (run `npm run build` first). |
 | `npm run lint` | Run ESLint across the project. |
+| `npm run lint:strict` | Run ESLint with zero-warning tolerance (enforced in CI). |
+| `npm run typecheck` | Run TypeScript compiler in check-only mode (`tsc --noEmit`). |
+| `ANALYZE=true npm run build` | Build with the bundle analyzer report (opens `.next/analyze/`). |
 
 ## Project structure
 
